@@ -456,9 +456,9 @@ export function StorySection() {
                 </span>
               </h2>
               <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                Started by Karthik S Kailas to remove student friction. Free
-                forever—and open to student communities, campus chapters, and
-                contributors helping expand what comes next.
+                Started by KTU students to remove everyday academic friction.
+                Free forever—and open to student communities, campus chapters,
+                and contributors helping expand what comes next.
               </p>
               <a
                 href={KTUSPOT_LINKS.about}
