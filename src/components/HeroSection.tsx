@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { KTUSPOT_LINKS } from "@/data/ktuspot";
 
+const PILLARS_TAGS = ["Technology", "Information", "Community", "Collaboration"];
+
 const QUICK_TOOLS = [
   {
     label: "Question Papers",
@@ -61,58 +63,61 @@ export function HeroSection() {
       id="home"
       className="relative overflow-hidden bg-gradient-to-b from-[#f3f8fe] via-[#f9fcff] to-[#fbfdff] pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
-      {/* Soft continuous sky aura — seamless transition */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(65%_65%_at_50%_0%,rgba(93,163,245,0.2)_0%,rgba(223,240,255,0.28)_45%,transparent_80%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(65%_65%_at_50%_0%,rgba(93,163,245,0.22)_0%,rgba(223,240,255,0.28)_45%,transparent_80%)]"
       />
 
       <div className="relative mx-auto max-w-[1000px] px-5 sm:px-8 text-center">
-        {/* Immediate Who/Why Positioning for First-Time Visitors & Orgs */}
-        <p className="inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 text-xs font-medium text-[#2a5e8c] shadow-[0_2px_12px_rgba(9,23,46,0.05)] backdrop-blur-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#5da3f5]" />
-          <span>
-            Independent academic resource platform for KTU students, Kerala
-          </span>
-        </p>
+        {/* 4-Pillar Identity Strip */}
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/85 px-4 py-1.5 text-xs font-medium text-[#2a5e8c] shadow-[0_2px_12px_rgba(9,23,46,0.05)] backdrop-blur-sm">
+          {PILLARS_TAGS.map((pillar, i) => (
+            <React.Fragment key={pillar}>
+              <span>{pillar}</span>
+              {i < PILLARS_TAGS.length - 1 && (
+                <span className="text-[#9bb0c9]" aria-hidden="true">
+                  ·
+                </span>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
 
-        {/* Clear Editorial Headline */}
-        <h1 className="mx-auto mt-7 max-w-3xl text-5xl font-medium tracking-[-0.04em] text-[#09172e] sm:text-6xl lg:text-[4.4rem] leading-[1.04] text-balance">
-          Your KTU journey.
-          <br />
+        {/* Ideology-Led Headline (NOT "we are a PDF platform") */}
+        <h1 className="mx-auto mt-7 max-w-3xl text-5xl font-medium tracking-[-0.04em] text-[#09172e] sm:text-6xl lg:text-[4.35rem] leading-[1.04] text-balance">
+          Early exposure{" "}
           <span className="font-serif italic font-normal text-[#2a5e8c]">
-            A little less complicated.
+            changes everything.
           </span>
         </h1>
 
-        {/* Instant Explanation: What it is + Why it exists */}
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#4f6482] sm:text-lg">
-          KTUSPOT is a free, student-driven hub built to end exam-week hunting—bringing
-          KTU question papers, official syllabi, and activity point guides into
-          one place.
+          A student-driven KTU community helping students get the right
+          exposure from day one—through technology, clear information,
+          belonging, and collaboration.
         </p>
 
-        {/* Primary Action + Story Link */}
+        {/* Actions: For Students + For Deeper Story/Orgs */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#story"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#09172e] px-6 py-2.5 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(9,23,46,0.3)] transition-colors hover:bg-[#2a5e8c]"
+          >
+            <span>Why we exist</span>
+            <ArrowDown className="h-4 w-4" />
+          </a>
           <a
             href={KTUSPOT_LINKS.home}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#09172e] px-6 py-2.5 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(9,23,46,0.3)] transition-all hover:bg-[#2a5e8c]"
+            className="inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#2a5e8c] transition-colors hover:text-[#09172e]"
           >
-            <span>Explore KTUSPOT</span>
+            <span>Open student tools</span>
             <ArrowUpRight className="h-4 w-4" />
-          </a>
-          <a
-            href="#story"
-            className="inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#475b78] transition-colors hover:text-[#09172e]"
-          >
-            <span>Read why we built this</span>
-            <ArrowDown className="h-4 w-4" />
           </a>
         </div>
 
-        {/* Instant Student Tool Dock — 1-click access right on landing */}
+        {/* Instant 1-click Student Access Dock */}
         <div className="mt-14 sm:mt-16">
           <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6d819c]">
             Quick access for students
