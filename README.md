@@ -25,14 +25,31 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Production Build & Vercel Deployment
+## Production Build & Deployment
 
 ```bash
 npm run build
-npm run start
+```
+
+This project uses `output: "export"` in `next.config.ts`, generating a static site in `./out` ready for edge hosting.
+
+### Deploying to Cloudflare Pages (Recommended)
+1. Open the [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Select `adithyankoonoth/KTUSpot-landing` (`main` branch).
+3. Configure build settings:
+   - **Framework preset**: `Next.js (Static HTML Export)` (or `None`)
+   - **Build command**: `npm run build`
+   - **Build output directory**: `out`
+4. Click **Save and Deploy**.
+
+### Deploying via Cloudflare Workers / Wrangler CLI
+`wrangler.jsonc` is pre-configured with `"assets": { "directory": "./out" }`:
+
+```bash
+npm run build
+npx wrangler deploy
 ```
 
 ### Deploying to Vercel
 1. Connect your GitHub repository (`adithyankoonoth/KTUSpot-landing`) in [Vercel](https://vercel.com/new).
-2. Vercel automatically detects **Next.js** (`npm run build`).
-3. Click **Deploy** — no environment variables are required.
+2. Keep the default **Next.js** preset (`npm run build`) and click **Deploy**.
