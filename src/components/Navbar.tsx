@@ -7,9 +7,9 @@ import { KtuspotLogo } from "@/components/KtuspotLogo";
 import { KTUSPOT_LINKS, TOOLS_NAV_ITEMS } from "@/data/ktuspot";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
   { label: "Story", href: "#story" },
   { label: "Notice Board", href: "#notices" },
+  { label: "About", href: "#about" },
 ];
 
 export function Navbar() {
@@ -19,7 +19,7 @@ export function Navbar() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -52,8 +52,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#fbfdff]/88 backdrop-blur-xl border-b border-[#09172e]/8"
-          : "bg-[#fbfdff]/65 backdrop-blur-md border-b border-transparent"
+          ? "bg-white/85 backdrop-blur-xl border-b border-[#09172e]/8 shadow-[0_4px_24px_rgba(9,23,46,0.04)]"
+          : "bg-transparent"
       }`}
     >
       <nav
@@ -68,7 +68,7 @@ export function Navbar() {
           <KtuspotLogo size="sm" tone="dark" />
         </a>
 
-        {/* Quiet Center Navigation */}
+        {/* Clean Center Navigation */}
         <div className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map((item) => (
             <a
@@ -105,7 +105,7 @@ export function Navbar() {
                   transition={{ duration: 0.16, ease: "easeOut" }}
                   role="menu"
                   aria-label="KTUSPOT Tools"
-                  className="absolute left-1/2 top-full mt-3 w-[340px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[#09172e]/12 bg-white p-2 shadow-[0_20px_50px_rgba(9,23,46,0.12)]"
+                  className="absolute left-1/2 top-full mt-3 w-[340px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[#09172e]/10 bg-white p-2 shadow-[0_24px_50px_rgba(9,23,46,0.12)]"
                 >
                   {TOOLS_NAV_ITEMS.map((tool) => (
                     <a
@@ -149,7 +149,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             className="hidden sm:inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#09172e] px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#2a5e8c]"
           >
-            <span>Explore KTUSPOT</span>
+            <span>Open KTUSPOT</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
 
@@ -160,7 +160,7 @@ export function Navbar() {
               mobileOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#09172e]/15 bg-white text-[#09172e] md:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#09172e]/12 bg-white text-[#09172e] md:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
@@ -171,7 +171,6 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Minimal Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -179,7 +178,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="overflow-hidden border-t border-[#09172e]/10 bg-white md:hidden"
+            className="overflow-hidden border-t border-[#09172e]/8 bg-white/95 backdrop-blur-xl md:hidden"
           >
             <div className="space-y-4 px-5 py-5">
               <div className="flex flex-col gap-2">
@@ -221,7 +220,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#09172e] text-sm font-medium text-white"
               >
-                <span>Explore KTUSPOT</span>
+                <span>Open KTUSPOT</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
