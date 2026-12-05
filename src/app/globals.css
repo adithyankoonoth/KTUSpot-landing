@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f9fe;
+  --foreground: #09172e;
+  --ink-muted: #475b78;
+  --accent: #2a5e8c;
+  --accent-sky: #5da3f5;
+  --accent-sky-soft: #dff0ff;
+  --navy-deep: #0b1b36;
+  --navy-ink: #09172e;
+  --paper: #ffffff;
+  --paper-tint: #eef5fc;
+  --border-ink: rgba(9, 23, 46, 0.12);
+  --scrollbar-track: #eaf2fb;
+  --scrollbar-thumb: rgba(42, 94, 140, 0.35);
+  --scrollbar-thumb-hover: rgba(42, 94, 140, 0.65);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-editorial-serif), Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Crisp architectural daylight graph-paper grid */
+.ktuspot-daylight-grid {
+  background-image:
+    linear-gradient(to right, rgba(9, 23, 46, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 23, 46, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Subtle dark blueprint grid for deep-navy chapter */
+.ktuspot-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Editorial tactile paper card shadow */
+.paper-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(9, 23, 46, 0.12);
+  box-shadow: 0 12px 32px -12px rgba(9, 23, 46, 0.12);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+:focus-visible {
+  outline: 2px solid #2a5e8c;
+  outline-offset: 3px;
+}
