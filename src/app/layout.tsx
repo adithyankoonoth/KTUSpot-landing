@@ -30,9 +30,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "KTUSPOT — Your KTU Journey, A Little Less Complicated",
+  title: "KTUSPOT — Early Exposure for KTU Students",
   description:
-    "KTUSPOT is a student-driven academic resource platform for APJ Abdul Kalam Technological University (KTU), Kerala. Find previous-year question papers, official syllabus (2019 & 2024 schemes), and Activity Points guides in one place.",
+    "A student-driven KTU community helping students get the right exposure from year one—through Technology, Information, Community, and Collaboration.",
   applicationName: "KTUSPOT",
   authors: [{ name: "KTUSPOT" }],
   keywords: [

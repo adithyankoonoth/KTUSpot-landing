@@ -17,7 +17,8 @@ export function Footer() {
           <div>
             <KtuspotLogo size="sm" tone="dark" />
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#5b708e]">
-              Making KTU academic resources easier to find.
+              Helping KTU students get early exposure—through technology,
+              information, community, and collaboration.
             </p>
           </div>
 

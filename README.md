@@ -1,16 +1,17 @@
 # KTUSPOT Landing Page
 
-A quiet, uncluttered storytelling landing page for **[KTUSPOT](https://www.ktuspot.in/)** — an independent, student-driven academic resource platform for APJ Abdul Kalam Technological University (KTU), Kerala.
+A quiet, storytelling-led landing page for **[KTUSPOT](https://www.ktuspot.in/)** — built around the philosophy that **early exposure changes everything**, helping KTU students grow from year one through **Technology, Information, Community, and Collaboration**.
 
 ## Story Structure
 
-1. **Hero**: Calm opening with floating academic artifacts and direct entry to `ktuspot.in`.
-2. **Product Reveal & Narrative Beats (`#story`)**:
-   - **The Problem**: Scattered WhatsApp forwards, Drive folders, and unknown schemes.
-   - **How We Tackled It**: One organized lookup by course code, scheme, and semester.
-   - **What Is KTUSPOT**: Question Papers (ZIP / Merged PDF) and inline Syllabus side by side, plus the 2024/2019 Activity Points Guide and upcoming tools.
+1. **Hero**: Clear ideology & dual entry—immediate positioning for visitors/organizations plus a 1-click **Quick access for students** tool dock (`Question Papers`, `Official Syllabus`, `Activity Points`, `KTU Notice Board`, `Notes`).
+2. **Core Philosophy & 4 Pillars (`#story`)**:
+   - **01 · Technology**: Removing semester search friction with instant course lookup (`CST301`, `CST201`, `GYEST104`).
+   - **02 · Information**: Official 2019 & 2024 scheme syllabi, Activity Points rules, and clear academic guidance.
+   - **03 · Community**: Belonging that sparks early exposure from Semester 1 rather than Semester 6–7.
+   - **04 · Collaboration**: Partnering with campus clubs, student organizations, and contributors across Kerala.
 3. **KTU Notice Board (`#notices`)**: Filterable bulletin board for the latest KTU circulars, scheme guides, and KTUSPOT updates.
-4. **Closing CTA & Footer**: Direct links to live `ktuspot.in` tools and official community channels.
+4. **Closing Invitation & Footer**: Direct links to live student tools, WhatsApp community, and collaboration contact.
 
 ## Updating the KTU Notice Board
 
