@@ -25,7 +25,7 @@ export function NoticeBoardSection() {
   return (
     <section
       id="notices"
-      className="bg-[#fbfdff] py-20 sm:py-32"
+      className="bg-gradient-to-b from-[#eef5fc] via-[#f6f9fe] to-[#fbfdff] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
         <Reveal>
@@ -63,7 +63,7 @@ export function NoticeBoardSection() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-8 overflow-hidden rounded-[28px] border border-[#09172e]/10 bg-white shadow-[0_18px_50px_-24px_rgba(9,23,46,0.12)]">
+          <div className="mt-8 overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
             <div className="divide-y divide-[#09172e]/8">
               {visibleNotices.map((notice) => (
                 <a
