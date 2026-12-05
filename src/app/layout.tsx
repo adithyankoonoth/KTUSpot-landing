@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "KTUSPOT — Help at Every Step of Your KTU Journey",
   description:
-    "From your first semester at KTU to graduating into a career or starting your own venture—KTUSPOT supports students with question papers, official syllabus, activity points guides, and community.",
+    "KTUSPOT is students helping students of APJ Abdul Kalam Technological University (KTU) in Kerala, from the first semester to the first job and beyond—through technology, information, community and collaboration.",
   applicationName: "KTUSPOT",
   authors: [{ name: "KTUSPOT" }],
   keywords: [
