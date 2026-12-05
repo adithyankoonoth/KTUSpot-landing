@@ -10,6 +10,7 @@ import {
   CheckSquare,
   Compass,
   Cpu,
+  Handshake,
   Info,
   Lock,
   Rocket,
@@ -20,11 +21,44 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { KTUSPOT_LINKS, SAMPLE_COURSES } from "@/data/ktuspot";
 
+const PHASES = [
+  {
+    phase: "Sem 1–2",
+    title: "Find your feet",
+    description: "Your people, your resources and how KTU works, early.",
+    note: "Most students find communities and hackathons only in their final years. We bring that exposure earlier.",
+  },
+  {
+    phase: "Sem 3–4",
+    title: "Explore and build",
+    description: "Projects, events, clubs and skills.",
+  },
+  {
+    phase: "Sem 5–8",
+    title: "Lead and prepare",
+    description:
+      "Lead initiatives, mentor juniors, get ready for placements and final-year projects.",
+  },
+  {
+    phase: "After graduation",
+    title: "Grow",
+    description:
+      "Jobs, higher studies and growing at work, with seniors who've walked the same path.",
+  },
+];
+
+const WHATS_NEXT = [
+  "Notes and study resources: coming soon.",
+  "Class scheduler: coming soon.",
+  "Exam timetable alerts from KTU announcements: coming soon.",
+  "Career and placement guidance: coming soon.",
+  "Alumni and mentor connect: coming soon.",
+];
+
 export function StorySection() {
   const [activeCode, setActiveCode] = useState<string>("CST301");
   const [activeTab, setActiveTab] = useState<"papers" | "syllabus">("papers");
   const [deselected, setDeselected] = useState<string[]>([]);
-  const [gradPath, setGradPath] = useState<"career" | "startup">("career");
 
   const course =
     SAMPLE_COURSES.find((c) => c.code === activeCode) ?? SAMPLE_COURSES[0];
@@ -41,407 +75,478 @@ export function StorySection() {
       className="relative bg-gradient-to-b from-[#fbfdff] via-[#f5f9ff] to-[#eef5fc] py-16 sm:py-28"
     >
       <div className="mx-auto max-w-[1000px] space-y-24 px-5 sm:space-y-36 sm:px-8">
-        {/* CORE JOURNEY STATEMENT */}
+        {/* 3. WHY WE EXIST */}
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2a5e8c]">
-              The KTU Journey
+              Why we exist
             </span>
             <h2 className="mt-3 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-5xl leading-[1.1] text-balance">
-              From day one in college to{" "}
+              For the students{" "}
               <span className="font-serif italic font-normal text-[#2a5e8c]">
-                what comes next.
+                we may never meet.
               </span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#4f6482] sm:text-lg">
-              Every KTU student enters with a destination ahead—whether
-              stepping into a career or building a venture of their own. KTUSPOT
-              exists to remove friction at every step along that road.
-            </p>
+            <div className="mx-auto mt-6 max-w-xl space-y-4 text-base leading-relaxed text-[#4f6482] sm:text-lg">
+              <p>
+                KTUSPOT started with one problem: as a KTU student, finding a
+                question paper was harder than it should be. Papers, syllabus,
+                notes, guidance and opportunities are scattered across WhatsApp
+                forwards, broken Drive links, groups and people.
+              </p>
+              <p>
+                That is only the first phase. A student goes through many: the
+                first semester, exams, labs, projects, internships, placements
+                and life after graduating. Each phase has its own questions, and
+                each one deserves help.
+              </p>
+              <p className="font-medium text-[#09172e]">
+                KTUSPOT is one of the ways we give that help, built with the
+                students who are here today, for the ones who come next.
+              </p>
+            </div>
           </div>
         </Reveal>
 
-        {/* STEP 01 — TECHNOLOGY: SEMESTER ESSENTIALS */}
-        <Reveal>
-          <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-            <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
-                <Cpu className="h-3.5 w-3.5" />
-                01 · Clear the Semester Noise
+        {/* 4. HOW WE HELP: THE PILLARS */}
+        <div className="space-y-24 sm:space-y-32">
+          <Reveal>
+            <div className="text-center">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2a5e8c]">
+                How we help: the pillars
               </span>
-              <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
-                Papers and syllabus,{" "}
-                <span className="font-serif italic font-normal text-[#2a5e8c]">
-                  without the hunt.
-                </span>
-              </h3>
-              <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                Stop digging through forwarded WhatsApp PDFs and broken Drive
-                folders. Search any course code to find papers and official
-                syllabi together—free, with zero login.
-              </p>
-              <a
-                href={KTUSPOT_LINKS.home}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#2a5e8c] hover:text-[#09172e]"
-              >
-                <span>Search courses on ktuspot.in</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
             </div>
+          </Reveal>
 
-            <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#09172e]/8 pb-3.5">
-                <div className="flex items-center gap-1.5">
-                  <Search className="h-3.5 w-3.5 text-[#2a5e8c]" />
-                  {["CST301", "CST201", "GYEST104"].map((code) => (
-                    <button
-                      key={code}
-                      type="button"
-                      onClick={() => setActiveCode(code)}
-                      className={`rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors cursor-pointer ${
-                        activeCode === code
-                          ? "bg-[#09172e] text-white"
-                          : "bg-[#eef5fc] text-[#475b78] hover:text-[#09172e]"
-                      }`}
-                    >
-                      {code}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex items-center gap-1 rounded-full bg-[#eef5fc] p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("papers")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                      activeTab === "papers"
-                        ? "bg-white text-[#09172e] shadow-xs"
-                        : "text-[#5b708e]"
-                    }`}
-                  >
-                    Papers
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("syllabus")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                      activeTab === "syllabus"
-                        ? "bg-white text-[#09172e] shadow-xs"
-                        : "text-[#5b708e]"
-                    }`}
-                  >
-                    Syllabus
-                  </button>
-                </div>
+          {/* 01 TECHNOLOGY */}
+          <Reveal>
+            <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+              <div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
+                  <Cpu className="h-3.5 w-3.5" />
+                  01 · Technology
+                </span>
+                <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
+                  Stop searching.{" "}
+                  <span className="font-serif italic font-normal text-[#2a5e8c]">
+                    Start learning.
+                  </span>
+                </h3>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
+                  Fast, reliable tools built around how KTU students actually
+                  search: by scheme, branch, semester and course code. Less time
+                  hunting through forwards, more time preparing.
+                </p>
+                <a
+                  href={KTUSPOT_LINKS.home}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#2a5e8c] hover:text-[#09172e]"
+                >
+                  <span>Open student tools</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
 
-              <div className="mt-3.5">
-                <p className="font-mono text-[11px] text-[#2a5e8c]">
-                  {course.code} · {course.scheme} Scheme · {course.semester}
-                </p>
-                <p className="mt-0.5 text-sm font-semibold text-[#09172e]">
-                  {course.title}
-                </p>
-
-                {activeTab === "papers" ? (
-                  <div className="mt-3 space-y-2">
-                    {course.papers.slice(0, 3).map((paper) => {
-                      const checked = !deselected.includes(paper.id);
-                      return (
-                        <button
-                          key={paper.id}
-                          type="button"
-                          onClick={() => togglePaper(paper.id)}
-                          className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#f7faff] px-3 py-2 text-left transition-colors hover:bg-[#eef5fc] cursor-pointer"
-                        >
-                          <span className="flex items-center gap-2.5 min-w-0">
-                            {checked ? (
-                              <CheckSquare className="h-4 w-4 shrink-0 text-[#2a5e8c]" />
-                            ) : (
-                              <Square className="h-4 w-4 shrink-0 text-[#9aaec7]" />
-                            )}
-                            <span className="truncate text-xs font-medium text-[#09172e]">
-                              {paper.label}
-                            </span>
-                          </span>
-                          <span className="shrink-0 font-mono text-[10px] text-[#2a5e8c]">
-                            {paper.session}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="mt-3 space-y-2 text-xs text-[#3b4f6b]">
-                    {course.syllabusModules.slice(0, 3).map((mod) => (
-                      <div
-                        key={mod}
-                        className="flex items-start gap-2 rounded-xl bg-[#f7faff] px-3 py-2"
+              <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#09172e]/8 pb-3.5">
+                  <div className="flex items-center gap-1.5">
+                    <Search className="h-3.5 w-3.5 text-[#2a5e8c]" />
+                    {["CST301", "CST201", "GYEST104"].map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => setActiveCode(code)}
+                        className={`rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors cursor-pointer ${
+                          activeCode === code
+                            ? "bg-[#09172e] text-white"
+                            : "bg-[#eef5fc] text-[#475b78] hover:text-[#09172e]"
+                        }`}
                       >
-                        <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2a5e8c]" />
-                        <span>{mod}</span>
-                      </div>
+                        {code}
+                      </button>
                     ))}
                   </div>
-                )}
+                  <div className="flex items-center gap-1 rounded-full bg-[#eef5fc] p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("papers")}
+                      className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                        activeTab === "papers"
+                          ? "bg-white text-[#09172e] shadow-xs"
+                          : "text-[#5b708e]"
+                      }`}
+                    >
+                      Papers
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("syllabus")}
+                      className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                        activeTab === "syllabus"
+                          ? "bg-white text-[#09172e] shadow-xs"
+                          : "text-[#5b708e]"
+                      }`}
+                    >
+                      Syllabus
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-3.5">
+                  <p className="font-mono text-[11px] text-[#2a5e8c]">
+                    {course.code} · {course.scheme} Scheme · {course.semester}
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-[#09172e]">
+                    {course.title}
+                  </p>
+
+                  {activeTab === "papers" ? (
+                    <div className="mt-3 space-y-2">
+                      {course.papers.slice(0, 3).map((paper) => {
+                        const checked = !deselected.includes(paper.id);
+                        return (
+                          <button
+                            key={paper.id}
+                            type="button"
+                            onClick={() => togglePaper(paper.id)}
+                            className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#f7faff] px-3 py-2 text-left transition-colors hover:bg-[#eef5fc] cursor-pointer"
+                          >
+                            <span className="flex items-center gap-2.5 min-w-0">
+                              {checked ? (
+                                <CheckSquare className="h-4 w-4 shrink-0 text-[#2a5e8c]" />
+                              ) : (
+                                <Square className="h-4 w-4 shrink-0 text-[#9aaec7]" />
+                              )}
+                              <span className="truncate text-xs font-medium text-[#09172e]">
+                                {paper.label}
+                              </span>
+                            </span>
+                            <span className="shrink-0 font-mono text-[10px] text-[#2a5e8c]">
+                              {paper.session}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="mt-3 space-y-2 text-xs text-[#3b4f6b]">
+                      {course.syllabusModules.slice(0, 3).map((mod) => (
+                        <div
+                          key={mod}
+                          className="flex items-start gap-2 rounded-xl bg-[#f7faff] px-3 py-2"
+                        >
+                          <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2a5e8c]" />
+                          <span>{mod}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        {/* STEP 02 — INFORMATION: RULES & UPDATES */}
-        <Reveal>
-          <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
-            <div className="order-2 lg:order-1 space-y-3 rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
-              <a
-                href={KTUSPOT_LINKS.activityPoints2024}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl bg-[#f7faff] p-4 transition-colors hover:bg-[#eaf3fc]"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#dff0ff] text-[#2a5e8c]">
-                    <Award className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#09172e]">
-                      2024 &amp; 2019 Activity Points Guide
-                    </p>
-                    <p className="text-xs text-[#5b708e]">
-                      120 total points · 40 min across 3 groups · Official
-                      circular
-                    </p>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-[#5b708e]" />
-              </a>
-
-              <a
-                href="#notices"
-                className="flex items-center justify-between rounded-2xl bg-[#f7faff] p-4 transition-colors hover:bg-[#eaf3fc]"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef5fc] text-[#2a5e8c]">
-                    <Compass className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#09172e]">
-                      KTU Circulars &amp; Updates Board
-                    </p>
-                    <p className="text-xs text-[#5b708e]">
-                      Important university updates kept clean and readable
-                    </p>
-                  </div>
-                </div>
-                <ArrowRight className="h-4 w-4 text-[#5b708e]" />
-              </a>
-            </div>
-
-            <div className="order-1 lg:order-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
-                <Info className="h-3.5 w-3.5" />
-                02 · Clarity Along the Way
-              </span>
-              <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
-                Right information,{" "}
-                <span className="font-serif italic font-normal text-[#2a5e8c]">
-                  at the right semester.
-                </span>
-              </h3>
-              <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                Graduation shouldn&apos;t catch you by surprise. Understand your
-                scheme, activity point groups, and university circulars before
-                deadlines arrive.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* STEP 03 — COMMUNITY & EXPOSURE (IN ITS RIGHTFUL PLACE IN THE JOURNEY) */}
-        <Reveal>
-          <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-            <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
-                <Users className="h-3.5 w-3.5" />
-                03 · Community &amp; Exposure
-              </span>
-              <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
-                Not walking{" "}
-                <span className="font-serif italic font-normal text-[#2a5e8c]">
-                  college alone.
-                </span>
-              </h3>
-              <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                Our student community brings belonging and early exposure—connecting
-                students with peers, hackathons, and campus opportunities from
-                year one instead of year four.
-              </p>
-              <a
-                href={KTUSPOT_LINKS.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#2a5e8c] hover:text-[#09172e]"
-              >
-                <span>Join our WhatsApp community</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-
-            <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)] space-y-2.5">
-              {[
-                {
-                  stage: "YEAR 1",
-                  title: "Find your footing early",
-                  desc: "Get oriented on schemes, peers, and where to ask questions.",
-                },
-                {
-                  stage: "YEAR 2–3",
-                  title: "Get exposed to building & communities",
-                  desc: "Discover hackathons, student orgs, and real-world projects.",
-                },
-                {
-                  stage: "YEAR 4",
-                  title: "Pass it on to the next batch",
-                  desc: "Share notes, flag missing papers, and guide incoming juniors.",
-                },
-              ].map((item) => (
-                <div
-                  key={item.stage}
-                  className="flex items-start gap-3 rounded-xl bg-[#f7faff] px-4 py-3"
+          {/* 02 INFORMATION */}
+          <Reveal>
+            <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+              <div className="order-2 lg:order-1 space-y-3 rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
+                <a
+                  href={KTUSPOT_LINKS.activityPoints2024}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-2xl bg-[#f7faff] p-4 transition-colors hover:bg-[#eaf3fc]"
                 >
-                  <span className="mt-0.5 shrink-0 rounded-full bg-[#dff0ff] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1b4f9c]">
-                    {item.stage}
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#dff0ff] text-[#2a5e8c]">
+                      <Award className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-[#09172e]">
+                        Activity Points · 2019 &amp; 2024 Schemes
+                      </p>
+                      <p className="text-xs text-[#5b708e]">
+                        120-point rules, 3 groups and official circular
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-[#5b708e]" />
+                </a>
+
+                <a
+                  href="#notices"
+                  className="flex items-center justify-between rounded-2xl bg-[#f7faff] p-4 transition-colors hover:bg-[#eaf3fc]"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef5fc] text-[#2a5e8c]">
+                      <Compass className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-[#09172e]">
+                        Verified University Updates
+                      </p>
+                      <p className="text-xs text-[#5b708e]">
+                        Circulars and scheme rules organised in one place
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-[#5b708e]" />
+                </a>
+              </div>
+
+              <div className="order-1 lg:order-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
+                  <Info className="h-3.5 w-3.5" />
+                  02 · Information
+                </span>
+                <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
+                  The right information,{" "}
+                  <span className="font-serif italic font-normal text-[#2a5e8c]">
+                    at the right time.
                   </span>
-                  <div>
-                    <p className="text-xs font-semibold text-[#09172e]">
+                </h3>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
+                  Syllabus, scheme rules, activity points and verified
+                  university updates, organised so no student misses a deadline
+                  or a graduation rule.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 03 COMMUNITY */}
+          <Reveal>
+            <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+              <div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
+                  <Users className="h-3.5 w-3.5" />
+                  03 · Community
+                </span>
+                <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
+                  A KTU-wide{" "}
+                  <span className="font-serif italic font-normal text-[#2a5e8c]">
+                    student family.
+                  </span>
+                </h3>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
+                  Not another forward-only group. A welcoming space across
+                  colleges where students meet, ask, share and help the next
+                  batch. Students are participants and co-creators, not an
+                  audience.
+                </p>
+                <a
+                  href={KTUSPOT_LINKS.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#2a5e8c] hover:text-[#09172e]"
+                >
+                  <span>Join the WhatsApp community</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+
+              <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)] space-y-3">
+                {[
+                  {
+                    tag: "ASK",
+                    title: "Questions answered by peers who've been there",
+                  },
+                  {
+                    tag: "SHARE",
+                    title: "Flag missing papers, clarify rules, pass it forward",
+                  },
+                  {
+                    tag: "BELONG",
+                    title: "Students across Kerala colleges, not just one group",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.tag}
+                    className="flex items-center gap-3 rounded-xl bg-[#f7faff] px-4 py-3"
+                  >
+                    <span className="shrink-0 rounded-full bg-[#dff0ff] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1b4f9c]">
+                      {item.tag}
+                    </span>
+                    <p className="text-xs sm:text-sm font-medium text-[#09172e]">
                       {item.title}
                     </p>
-                    <p className="text-xs text-[#5b708e]">{item.desc}</p>
                   </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 04 COLLABORATION */}
+          <Reveal>
+            <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+              <div className="order-2 lg:order-1 rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)] space-y-3">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#2a5e8c]">
+                  Campus Ecosystem
+                </p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {[
+                    "Campus Clubs",
+                    "IEEE Chapters",
+                    "TinkerHub Chapters",
+                    "μLearn Chapters",
+                  ].map((chapter) => (
+                    <div
+                      key={chapter}
+                      className="rounded-xl bg-[#f7faff] px-3.5 py-3 text-xs font-semibold text-[#09172e]"
+                    >
+                      {chapter}
+                    </div>
+                  ))}
+                </div>
+                <a
+                  href={KTUSPOT_LINKS.contact}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-2xl bg-[#09172e] px-4 py-3 text-white transition-colors hover:bg-[#2a5e8c]"
+                >
+                  <span className="text-xs font-medium">
+                    Build or collaborate with us
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+
+              <div className="order-1 lg:order-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
+                  <Handshake className="h-3.5 w-3.5" />
+                  04 · Collaboration
+                </span>
+                <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
+                  Build with us,{" "}
+                  <span className="font-serif italic font-normal text-[#2a5e8c]">
+                    not just for us.
+                  </span>
+                </h3>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
+                  Students spot a problem, form a team and build the fix, with
+                  our support. We partner with campus clubs, IEEE, TinkerHub and
+                  μLearn chapters, and contributors across Kerala. We don&apos;t
+                  need to lead every movement; we make them possible.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 05 OPPORTUNITIES AND GROWTH */}
+          <Reveal>
+            <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+              <div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
+                  <Rocket className="h-3.5 w-3.5" />
+                  05 · Opportunities and growth
+                </span>
+                <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
+                  Every phase brings{" "}
+                  <span className="font-serif italic font-normal text-[#2a5e8c]">
+                    new questions.
+                  </span>
+                </h3>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
+                  What to learn next, which project to build, where to apply. We
+                  connect students with project ideas, hackathons, workshops,
+                  internships, placements and the people who&apos;ve been there.
+                </p>
+              </div>
+
+              <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {[
+                    { label: "Project ideas", icon: Compass },
+                    { label: "Hackathons & workshops", icon: Rocket },
+                    { label: "Internships & placements", icon: Briefcase },
+                    { label: "People who've been there", icon: Users },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.label}
+                        className="flex items-center gap-3 rounded-xl bg-[#f7faff] px-3.5 py-3"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#dff0ff] text-[#2a5e8c]">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="text-xs sm:text-sm font-medium text-[#09172e]">
+                          {item.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* 5. EVERY PHASE */}
+        <Reveal>
+          <div id="about" className="pt-4">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2a5e8c]">
+                Every phase
+              </span>
+              <h2 className="mt-3 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
+                One student, many phases.{" "}
+                <span className="font-serif italic font-normal text-[#2a5e8c]">
+                  Help at each one.
+                </span>
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {PHASES.map((item) => (
+                <div
+                  key={item.phase}
+                  className="rounded-3xl bg-white/90 p-6 shadow-[0_16px_40px_-22px_rgba(9,23,46,0.1)]"
+                >
+                  <span className="inline-block rounded-full bg-[#dff0ff] px-3 py-0.5 font-mono text-[11px] font-semibold text-[#1b4f9c]">
+                    {item.phase}
+                  </span>
+                  <h3 className="mt-3 text-xl font-semibold text-[#09172e]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4f6482]">
+                    {item.description}
+                  </p>
+                  {item.note && (
+                    <p className="mt-3 border-t border-[#09172e]/8 pt-3 text-xs leading-relaxed text-[#2a5e8c]">
+                      {item.note}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
           </div>
         </Reveal>
 
-        {/* STEP 04 — GRADUATION & BEYOND (CAREER OR STARTUP) + WHAT'S NEXT */}
+        {/* 6. WHAT'S NEXT */}
         <Reveal>
-          <div
-            id="about"
-            className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16"
-          >
-            <div className="order-2 lg:order-1 space-y-3 rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
-              <div className="flex items-center justify-between border-b border-[#09172e]/8 pb-3">
-                <span className="font-mono text-xs text-[#5b708e]">
-                  Where your KTU journey leads
+          <div className="rounded-[28px] bg-white/85 p-6 sm:p-9 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+              <div className="max-w-xs">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2a5e8c]">
+                  What&apos;s next
                 </span>
-                <div className="flex items-center gap-1 rounded-full bg-[#eef5fc] p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setGradPath("career")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                      gradPath === "career"
-                        ? "bg-[#09172e] text-white"
-                        : "text-[#5b708e]"
-                    }`}
-                  >
-                    Career / Job
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGradPath("startup")}
-                    className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                      gradPath === "startup"
-                        ? "bg-[#09172e] text-white"
-                        : "text-[#5b708e]"
-                    }`}
-                  >
-                    Start Your Own
-                  </button>
-                </div>
+                <h2 className="mt-2 text-2xl font-medium tracking-[-0.03em] text-[#09172e] sm:text-3xl leading-[1.15]">
+                  Building the next steps together.
+                </h2>
               </div>
 
-              {gradPath === "career" ? (
-                <div className="rounded-2xl bg-[#f7faff] p-4">
-                  <div className="flex items-center gap-2.5 text-[#09172e]">
-                    <Briefcase className="h-4 w-4 text-[#2a5e8c]" />
-                    <p className="text-sm font-semibold">
-                      Graduate ready for your career
-                    </p>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5b708e]">
-                    Clear backlogs faster, stay on top of credits &amp; activity
-                    points, and spend less energy fighting semester logistics so
-                    you can focus on skills and placements.
-                  </p>
-                </div>
-              ) : (
-                <div className="rounded-2xl bg-[#f7faff] p-4">
-                  <div className="flex items-center gap-2.5 text-[#09172e]">
-                    <Rocket className="h-4 w-4 text-[#2a5e8c]" />
-                    <p className="text-sm font-semibold">
-                      Launch a startup or venture of your own
-                    </p>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5b708e]">
-                    With academic clarity handled and early exposure to builders
-                    and communities, students get the headspace to experiment,
-                    collaborate, and start something of their own.
-                  </p>
-                </div>
-              )}
-
-              <div className="grid gap-2.5 sm:grid-cols-2 pt-1">
-                <div className="flex items-center justify-between rounded-xl border border-dashed border-[#09172e]/15 bg-[#fbfdff] px-3.5 py-2.5">
-                  <div>
-                    <p className="text-xs font-semibold text-[#09172e]">
-                      Study Resources / Notes
-                    </p>
-                    <p className="font-mono text-[10px] text-amber-800">
-                      Coming Soon
-                    </p>
-                  </div>
-                  <Lock className="h-3.5 w-3.5 text-[#889bb5]" />
-                </div>
-                <div className="flex items-center justify-between rounded-xl border border-dashed border-[#09172e]/15 bg-[#fbfdff] px-3.5 py-2.5">
-                  <div>
-                    <p className="text-xs font-semibold text-[#09172e]">
-                      Class Scheduler
-                    </p>
-                    <p className="font-mono text-[10px] text-amber-800">
-                      Coming Soon
-                    </p>
-                  </div>
-                  <Lock className="h-3.5 w-3.5 text-[#889bb5]" />
-                </div>
-              </div>
-            </div>
-
-            <div className="order-1 lg:order-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
-                04 · Beyond Graduation
-              </span>
-              <h3 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1] text-balance">
-                Ready for a job,{" "}
-                <span className="font-serif italic font-normal text-[#2a5e8c]">
-                  or to build your own.
-                </span>
-              </h3>
-              <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                Whether your path after KTU is landing a role you love or
-                starting your own company, KTUSPOT is built to support you—along
-                with student orgs and partners collaborating with us.
-              </p>
-              <a
-                href={KTUSPOT_LINKS.about}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#2a5e8c] hover:text-[#09172e]"
-              >
-                <span>Read our full story</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <ul className="flex-1 space-y-2.5">
+                {WHATS_NEXT.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center justify-between gap-3 rounded-xl bg-[#f7faff] px-4 py-3 text-xs sm:text-sm font-medium text-[#09172e]"
+                  >
+                    <span>{item}</span>
+                    <Lock className="h-3.5 w-3.5 shrink-0 text-[#889bb5]" />
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Reveal>
