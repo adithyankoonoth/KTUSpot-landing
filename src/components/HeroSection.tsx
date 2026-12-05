@@ -12,8 +12,6 @@ import {
 } from "lucide-react";
 import { KTUSPOT_LINKS } from "@/data/ktuspot";
 
-const PILLARS_TAGS = ["Technology", "Information", "Community", "Collaboration"];
-
 const QUICK_TOOLS = [
   {
     label: "Question Papers",
@@ -69,51 +67,44 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-[1000px] px-5 sm:px-8 text-center">
-        {/* 4-Pillar Identity Strip */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/85 px-4 py-1.5 text-xs font-medium text-[#2a5e8c] shadow-[0_2px_12px_rgba(9,23,46,0.05)] backdrop-blur-sm">
-          {PILLARS_TAGS.map((pillar, i) => (
-            <React.Fragment key={pillar}>
-              <span>{pillar}</span>
-              {i < PILLARS_TAGS.length - 1 && (
-                <span className="text-[#9bb0c9]" aria-hidden="true">
-                  ·
-                </span>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
+        {/* Clear Positioning Pill */}
+        <p className="inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 text-xs font-medium text-[#2a5e8c] shadow-[0_2px_12px_rgba(9,23,46,0.05)] backdrop-blur-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#5da3f5]" />
+          <span>Built for APJ Abdul Kalam Technological University (KTU)</span>
+        </p>
 
-        {/* Ideology-Led Headline (NOT "we are a PDF platform") */}
+        {/* Core KTUSPOT Title */}
         <h1 className="mx-auto mt-7 max-w-3xl text-5xl font-medium tracking-[-0.04em] text-[#09172e] sm:text-6xl lg:text-[4.35rem] leading-[1.04] text-balance">
-          Early exposure{" "}
+          Help at{" "}
           <span className="font-serif italic font-normal text-[#2a5e8c]">
-            changes everything.
-          </span>
+            every step
+          </span>{" "}
+          of your KTU journey.
         </h1>
 
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#4f6482] sm:text-lg">
-          A student-driven KTU community helping students get the right
-          exposure from day one—through technology, clear information,
-          belonging, and collaboration.
+          From your very first semester to graduating into a career or starting
+          something of your own—KTUSPOT brings tools, clarity, and support
+          together along the way.
         </p>
 
-        {/* Actions: For Students + For Deeper Story/Orgs */}
+        {/* Primary Actions */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#story"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#09172e] px-6 py-2.5 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(9,23,46,0.3)] transition-colors hover:bg-[#2a5e8c]"
-          >
-            <span>Why we exist</span>
-            <ArrowDown className="h-4 w-4" />
-          </a>
           <a
             href={KTUSPOT_LINKS.home}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#2a5e8c] transition-colors hover:text-[#09172e]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#09172e] px-6 py-2.5 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(9,23,46,0.3)] transition-colors hover:bg-[#2a5e8c]"
           >
-            <span>Open student tools</span>
+            <span>Explore KTUSPOT</span>
             <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <a
+            href="#story"
+            className="inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#475b78] transition-colors hover:text-[#09172e]"
+          >
+            <span>See how we help</span>
+            <ArrowDown className="h-4 w-4" />
           </a>
         </div>
 

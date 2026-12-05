@@ -30,9 +30,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "KTUSPOT — Early Exposure for KTU Students",
+  title: "KTUSPOT — Help at Every Step of Your KTU Journey",
   description:
-    "A student-driven KTU community helping students get the right exposure from year one—through Technology, Information, Community, and Collaboration.",
+    "From your first semester at KTU to graduating into a career or starting your own venture—KTUSPOT supports students with question papers, official syllabus, activity points guides, and community.",
   applicationName: "KTUSPOT",
   authors: [{ name: "KTUSPOT" }],
   keywords: [
