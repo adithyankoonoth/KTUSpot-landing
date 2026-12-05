@@ -17,8 +17,8 @@ export function Footer() {
           <div>
             <KtuspotLogo size="sm" tone="dark" />
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#5b708e]">
-              Help at every step of your KTU journey—from first semester to
-              career or building your own venture.
+              Students helping students of KTU at every phase, from the first
+              semester to the first job and beyond.
             </p>
           </div>
 
@@ -160,13 +160,10 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-[#09172e]/8 pt-6 text-[11px] text-[#6d819c] sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-3">
-            <span>© 2026 KTUSPOT</span>
-            <span>·</span>
-            <span>
-              Independent student-driven platform, not an official KTU website.
-            </span>
-          </div>
+          <p>
+            KTUSPOT — Built by students. For students. An independent
+            student-led initiative, not an official KTU website.
+          </p>
           <button
             type="button"
             onClick={scrollToTop}

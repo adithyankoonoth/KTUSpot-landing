@@ -1,17 +1,17 @@
 # KTUSPOT Landing Page
 
-A quiet, storytelling-led landing page for **[KTUSPOT](https://www.ktuspot.in/)** — built to provide **help at every step of your KTU journey**, from first year through graduation into a career or starting your own venture.
+A quiet, storytelling-led landing page for **[KTUSPOT](https://www.ktuspot.in/)** — students helping students of APJ Abdul Kalam Technological University (KTU) in Kerala at every phase, from the first semester to the first job and beyond.
 
 ## Story Structure
 
-1. **Hero**: Clear identity and purpose right on landing plus a 1-click **Quick access for students** tool dock (`Question Papers`, `Official Syllabus`, `Activity Points`, `KTU Notice Board`, `Notes`).
-2. **The KTU Journey (`#story`)**:
-   - **01 · Clear the Semester Noise**: Question Papers & Official Syllabus together (`CST301`, `CST201`, `GYEST104`).
-   - **02 · Clarity Along the Way**: Official 2019 & 2024 scheme syllabi, 120-pt Activity Points rules, and KTU updates.
-   - **03 · Community & Exposure**: Peer support, belonging, and early exposure along the journey.
-   - **04 · Beyond Graduation**: Preparing for either a career/job or launching a venture of your own, alongside upcoming Notes & Class Scheduler.
-3. **KTU Notice Board (`#notices`)**: Filterable bulletin board for the latest KTU circulars, scheme guides, and KTUSPOT updates.
-4. **Closing Invitation & Footer**: Direct links to live student tools, WhatsApp community, and collaboration contact.
+1. **Hero & Quick Access**: Clear identity for students, colleges, companies, and partners plus 1-click access to `Question papers`, `Syllabus`, `Activity points`, `KTU notice board`, and `Notes`.
+2. **Why We Exist & How We Help (`#story`)**:
+   - **Why we exist**: *"For the students we may never meet."*
+   - **5 Pillars**: `01 Technology`, `02 Information`, `03 Community`, `04 Collaboration`, `05 Opportunities and growth`.
+   - **Every phase**: `Sem 1–2`, `Sem 3–4`, `Sem 5–8`, `After graduation` + **What's next** roadmap.
+3. **KTU Notice Board (`#notices`)**: Filterable bulletin board (`All`, `KTU Circular`, `Scheme`, `KTUSPOT`, `Community`).
+4. **Why Work With KTUSPOT (`#partners`)**: Reach, trust, student-led model, and partnership paths for colleges, companies, and CSR sponsors.
+5. **Closing CTA & Footer**: Direct links to student tools, community, and collaboration contact.
 
 ## Updating the KTU Notice Board
 

@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { StorySection } from "@/components/StorySection";
 import { NoticeBoardSection } from "@/components/NoticeBoardSection";
+import { PartnersSection } from "@/components/PartnersSection";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { Footer } from "@/components/Footer";
 
@@ -21,6 +22,7 @@ export default function HomePage() {
         <HeroSection />
         <StorySection />
         <NoticeBoardSection />
+        <PartnersSection />
         <FinalCtaSection />
       </main>
 
