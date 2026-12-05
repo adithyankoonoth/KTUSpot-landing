@@ -11,14 +11,15 @@ export function FinalCtaSection() {
       <div className="mx-auto max-w-2xl px-5 text-center sm:px-8">
         <Reveal>
           <h2 className="text-4xl font-medium tracking-[-0.04em] text-[#09172e] sm:text-5xl leading-[1.08] text-balance">
-            The earlier we share exposure,{" "}
+            Support for{" "}
             <span className="font-serif italic font-normal text-[#2a5e8c]">
-              the further we all grow.
-            </span>
+              every step
+            </span>{" "}
+            of your KTU journey.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-base text-[#4f6482]">
-            Use the student tools today, find your belonging in the community,
-            or collaborate with us to reach first-year students across Kerala.
+            Start with the student tools you need today, join the community for
+            peer support along the way, or collaborate with us across Kerala.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -28,7 +29,7 @@ export function FinalCtaSection() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#09172e] px-6 py-2.5 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(9,23,46,0.28)] transition-colors hover:bg-[#2a5e8c]"
             >
-              <span>Explore Student Tools</span>
+              <span>Explore KTUSPOT</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
