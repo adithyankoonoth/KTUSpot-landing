@@ -9,7 +9,7 @@ const PARTNER_POINTS = [
   {
     icon: BarChart3,
     label: "Reach",
-    text: "Thousands of KTU students use KTUSPOT every month — 6,877 visitors and 3,725 students who downloaded in the last 30 days (as of 5 Dec 2026).",
+    text: "Thousands of KTU students across Kerala use KTUSPOT every month to cut through semester friction and find help faster.",
   },
   {
     icon: ShieldCheck,

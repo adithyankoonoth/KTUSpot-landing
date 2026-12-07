@@ -381,20 +381,20 @@ export function StorySection() {
             <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
               <div className="order-2 lg:order-1 rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)] space-y-3">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[#2a5e8c]">
-                  Campus Ecosystem
+                  How We Collaborate
                 </p>
                 <div className="grid grid-cols-2 gap-2.5">
                   {[
-                    "Campus Clubs",
-                    "IEEE Chapters",
-                    "TinkerHub Chapters",
-                    "μLearn Chapters",
-                  ].map((chapter) => (
+                    "Spot real bottlenecks",
+                    "Form student teams",
+                    "Build practical fixes",
+                    "Share across colleges",
+                  ].map((step) => (
                     <div
-                      key={chapter}
+                      key={step}
                       className="rounded-xl bg-[#f7faff] px-3.5 py-3 text-xs font-semibold text-[#09172e]"
                     >
-                      {chapter}
+                      {step}
                     </div>
                   ))}
                 </div>
@@ -424,9 +424,9 @@ export function StorySection() {
                 </h3>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
                   Students spot a problem, form a team and build the fix, with
-                  our support. We partner with campus clubs, IEEE, TinkerHub and
-                  μLearn chapters, and contributors across Kerala. We don&apos;t
-                  need to lead every movement; we make them possible.
+                  our support. Anyone who wants to help students can step in and
+                  build together—we don&apos;t need to lead everything, we make
+                  it possible.
                 </p>
               </div>
             </div>
