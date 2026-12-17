@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -334,15 +335,24 @@ export function StorySection() {
                   batch. Students are participants and co-creators, not an
                   audience.
                 </p>
-                <a
-                  href={KTUSPOT_LINKS.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#2a5e8c] hover:text-[#09172e]"
-                >
-                  <span>Join the WhatsApp community</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                <div className="mt-5 flex flex-wrap items-center gap-5">
+                  <Link
+                    href="/community"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09172e] hover:text-[#2a5e8c]"
+                  >
+                    <span>Explore Community by KTUSpot</span>
+                    <ArrowRight className="h-4 w-4 text-[#2a5e8c]" />
+                  </Link>
+                  <a
+                    href={KTUSPOT_LINKS.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-[#5b708e] hover:text-[#09172e]"
+                  >
+                    <span>Join WhatsApp</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
 
               <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)] space-y-3">

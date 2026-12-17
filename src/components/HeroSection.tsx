@@ -1,14 +1,17 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
   Award,
   Bell,
   BookOpen,
   FileText,
   NotebookPen,
+  Users,
 } from "lucide-react";
 import { KTUSPOT_LINKS } from "@/data/ktuspot";
 
@@ -91,7 +94,7 @@ export function HeroSection() {
         </p>
 
         {/* Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <a
             href={KTUSPOT_LINKS.home}
             target="_blank"
@@ -101,6 +104,14 @@ export function HeroSection() {
             <span>Open student tools</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
+          <Link
+            href="/community"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#2a5e8c]/25 bg-white px-5 py-2.5 text-sm font-medium text-[#09172e] shadow-[0_6px_18px_-8px_rgba(9,23,46,0.12)] transition-all hover:border-[#2a5e8c] hover:bg-[#eef5fc]"
+          >
+            <Users className="h-4 w-4 text-[#2a5e8c]" />
+            <span>Community by KTUSpot</span>
+            <ArrowRight className="h-3.5 w-3.5 text-[#2a5e8c]" />
+          </Link>
           <a
             href="#story"
             className="inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#475b78] transition-colors hover:text-[#09172e]"

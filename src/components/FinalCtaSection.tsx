@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, Handshake, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Handshake, Users } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { KTUSPOT_LINKS } from "@/data/ktuspot";
 
@@ -27,15 +28,14 @@ export function FinalCtaSection() {
               <span>Explore student tools</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
-            <a
-              href={KTUSPOT_LINKS.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/community"
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#09172e] shadow-[0_6px_18px_-8px_rgba(9,23,46,0.15)] transition-colors hover:bg-[#eef5fc]"
             >
-              <MessageCircle className="h-4 w-4 text-[#2a5e8c]" />
+              <Users className="h-4 w-4 text-[#2a5e8c]" />
               <span>Join the community</span>
-            </a>
+              <ArrowRight className="h-3.5 w-3.5 text-[#2a5e8c]" />
+            </Link>
             <a
               href={KTUSPOT_LINKS.contact}
               target="_blank"
