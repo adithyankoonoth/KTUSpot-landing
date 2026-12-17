@@ -88,15 +88,15 @@ export function CommunityManifesto() {
       aria-label="Community Manifesto"
       className={
         prefersReduced
-          ? "relative bg-[#040a16] py-24 text-white"
-          : "relative h-[280vh] bg-[#040a16] text-white"
+          ? "relative bg-[#040a16] py-20 text-white"
+          : "relative h-[240vh] sm:h-[280vh] bg-[#040a16] text-white"
       }
     >
       <div
         className={
           prefersReduced
             ? "mx-auto max-w-[1040px] px-5 sm:px-8"
-            : "sticky top-0 flex h-screen w-full items-center overflow-hidden px-5 sm:px-8"
+            : "sticky top-0 flex h-[100dvh] w-full items-center overflow-hidden px-5 pt-14 sm:px-8 sm:pt-0"
         }
       >
         {/* Subtle Futuristic Grid & Sky-Cyan Glow */}
@@ -112,16 +112,16 @@ export function CommunityManifesto() {
         <motion.div
           aria-hidden="true"
           style={{ opacity: glowOpacity }}
-          className="pointer-events-none absolute -bottom-32 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,188,254,0.22)_0%,rgba(42,94,140,0.16)_45%,transparent_75%)] blur-3xl"
+          className="pointer-events-none absolute -bottom-32 left-1/2 h-[420px] w-[min(760px,100vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,188,254,0.22)_0%,rgba(42,94,140,0.16)_45%,transparent_75%)] blur-3xl"
         />
 
         <div className="relative mx-auto w-full max-w-[980px]">
           {/* Terminal-style File Header */}
-          <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-3">
-            <span className="font-mono text-xs tracking-[0.14em] text-[#00bcfe]">
+          <div className="mb-5 sm:mb-8 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+            <span className="min-w-0 truncate font-mono text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] text-[#00bcfe]">
               ~/KTUSPOT/COMMUNITY/THOUGHTS.TXT
             </span>
-            <span className="font-mono text-[11px] text-white/40">
+            <span className="shrink-0 font-mono text-[11px] text-white/40">
               {prefersReduced
                 ? "MANIFESTO"
                 : `${Math.min(100, Math.round((effectiveChars / TOTAL_CHARS) * 100))}%`}
@@ -129,7 +129,7 @@ export function CommunityManifesto() {
           </div>
 
           {/* 4 Sequentially Typed Student Doubts */}
-          <div className="space-y-3 sm:space-y-4">
+          <div className="space-y-2.5 sm:space-y-4">
             {renderedLines.map((line, i) => {
               // Stagger individual strikethrough slightly per line
               const lineStrike = Math.min(
@@ -141,10 +141,10 @@ export function CommunityManifesto() {
               return (
                 <div
                   key={THOUGHT_LINES[i]}
-                  className="min-h-[2.2rem] sm:min-h-[3.2rem]"
+                  className="min-h-[1.75rem] sm:min-h-[3.2rem]"
                 >
                   <p
-                    className={`relative inline-block text-2xl font-medium tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] leading-[1.18] transition-colors duration-300 ${
+                    className={`relative inline-block text-[1.2rem] font-medium tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] leading-[1.22] sm:leading-[1.18] transition-colors duration-300 ${
                       dimmed ? "text-white/35" : "text-white"
                     }`}
                   >
@@ -179,9 +179,9 @@ export function CommunityManifesto() {
           </div>
 
           {/* Resolution + Climax Wipe */}
-          <div className="mt-10 sm:mt-14">
+          <div className="mt-7 sm:mt-14">
             <p
-              className={`text-xl font-medium tracking-tight text-white/90 sm:text-3xl transition-all duration-500 ${
+              className={`text-lg font-medium tracking-tight text-white/90 sm:text-3xl transition-all duration-500 ${
                 effectiveResolution
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-3"
@@ -190,9 +190,9 @@ export function CommunityManifesto() {
               That&apos;s okay. What was missing wasn&apos;t talent.
             </p>
 
-            <div className="mt-4 overflow-hidden">
+            <div className="mt-3 sm:mt-4 overflow-hidden">
               <p
-                className="text-4xl font-bold tracking-[-0.04em] sm:text-6xl lg:text-[4.6rem] leading-[1.02] bg-gradient-to-r from-[#dff2fe] via-[#77d4ff] to-[#00bcfe] bg-clip-text text-transparent"
+                className="text-[1.95rem] font-bold tracking-[-0.04em] sm:text-6xl lg:text-[4.6rem] leading-[1.04] sm:leading-[1.02] bg-gradient-to-r from-[#dff2fe] via-[#77d4ff] to-[#00bcfe] bg-clip-text text-transparent"
                 style={{
                   clipPath: `inset(0 ${100 - effectiveClimax}% 0 0)`,
                 }}
@@ -202,13 +202,19 @@ export function CommunityManifesto() {
             </div>
 
             <p
-              className={`mt-4 max-w-xl text-sm text-[#9eb8d9] sm:text-base transition-opacity duration-500 ${
+              className={`mt-3 sm:mt-4 max-w-xl text-sm text-[#9eb8d9] sm:text-base transition-opacity duration-500 ${
                 effectiveClimax > 65 ? "opacity-100" : "opacity-0"
               }`}
             >
               A community that builds. A space that exposes KTU students to a
               new perspective—early.
             </p>
+
+            {!prefersReduced && effectiveClimax < 35 && (
+              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/40 sm:hidden">
+                Scroll slowly to reveal ↓
+              </p>
+            )}
           </div>
         </div>
       </div>

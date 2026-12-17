@@ -39,31 +39,31 @@ export function CommunityChapters() {
   return (
     <div className="bg-[#fbfdff] text-[#09172e]">
       {/* BRIDGE: SO HOW WE SOLVE THIS AT KTUSPOT? */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#040a16] via-[#0c2348] to-[#eef5fc] py-28 sm:py-40 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#040a16] via-[#0c2348] to-[#eef5fc] py-20 sm:py-40 text-center">
         <div className="mx-auto max-w-[960px] px-5 sm:px-8">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#77d4ff]">
               The Shift
             </p>
-            <h2 className="mt-4 text-4xl font-bold tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.25rem] leading-[1.04] text-balance">
+            <h2 className="mt-3 sm:mt-4 text-[2.1rem] font-bold tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.25rem] leading-[1.06] sm:leading-[1.04] text-balance">
               So how we solve this at{" "}
               <span className="bg-gradient-to-r from-[#dff2fe] to-[#00bcfe] bg-clip-text text-transparent">
                 KTUSPOT?
               </span>
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-base text-[#cde2fa] sm:text-lg">
+            <p className="mx-auto mt-4 sm:mt-5 max-w-lg text-[15px] text-[#cde2fa] sm:text-lg">
               Four things on repeat—starting from Semester 1, across every KTU
               campus.
             </p>
           </Reveal>
 
           <Reveal delay={0.14}>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-7 sm:mt-9 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
               {CHAPTER_CHIPS.map((chip) => (
                 <a
                   key={chip.id}
                   href={`#${chip.id}`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 bg-[#09172e]/75 px-4 py-2 font-mono text-xs font-semibold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#00bcfe] hover:bg-[#09172e]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 bg-[#09172e]/75 px-4 py-2 font-mono text-xs font-semibold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#00bcfe] hover:bg-[#09172e] sm:min-h-10"
                 >
                   <span className="text-[#00bcfe]">{chip.num}</span>
                   <span>{chip.label}</span>
@@ -75,8 +75,8 @@ export function CommunityChapters() {
       </section>
 
       {/* PIECE-BY-PIECE CHAPTERS */}
-      <div className="bg-gradient-to-b from-[#eef5fc] via-[#f6faff] to-[#fbfdff] py-20 sm:py-32">
-        <div className="mx-auto max-w-[1000px] space-y-28 px-5 sm:space-y-40 sm:px-8">
+      <div className="bg-gradient-to-b from-[#eef5fc] via-[#f6faff] to-[#fbfdff] py-16 sm:py-32">
+        <div className="mx-auto max-w-[1000px] space-y-20 px-5 sm:space-y-40 sm:px-8">
           {/* 01 EXPOSE */}
           <section id="expose" className="scroll-mt-24">
             <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
@@ -166,7 +166,7 @@ export function CommunityChapters() {
                   <button
                     type="button"
                     onClick={() => setYouJoined((prev) => !prev)}
-                    className={`rounded-xl border px-3 py-3 font-mono text-xs font-bold transition-all cursor-pointer ${
+                    className={`min-h-11 rounded-xl border px-3 py-3 font-mono text-xs font-bold transition-all cursor-pointer ${
                       youJoined
                         ? "border-[#00bcfe] bg-[#00bcfe] text-[#040a16]"
                         : "border-dashed border-[#00bcfe]/60 bg-[#00bcfe]/15 text-[#77d4ff] hover:bg-[#00bcfe]/25"
@@ -287,7 +287,7 @@ export function CommunityChapters() {
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#dff0ff] text-[#2a5e8c]">
                           <Icon className="h-4 w-4" />
                         </span>
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-sm font-semibold text-[#09172e]">
                             {row.label}
                           </p>
