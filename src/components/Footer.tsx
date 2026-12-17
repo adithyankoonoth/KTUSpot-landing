@@ -22,18 +22,18 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-10 gap-y-6 text-sm text-[#475b78]">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-6 text-sm text-[#475b78] sm:flex sm:flex-wrap sm:gap-x-10">
             <div className="space-y-2">
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#2a5e8c]">
                 Resources
               </p>
-              <ul className="space-y-1.5 text-xs">
+              <ul className="space-y-1 text-xs">
                 <li>
                   <a
                     href={KTUSPOT_LINKS.questionPapers}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     Question Papers
                   </a>
@@ -43,7 +43,7 @@ export function Footer() {
                     href={KTUSPOT_LINKS.syllabus}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     Syllabus
                   </a>
@@ -53,7 +53,7 @@ export function Footer() {
                     href={KTUSPOT_LINKS.activityPoints2024}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     Activity Points
                   </a>
@@ -63,7 +63,7 @@ export function Footer() {
                     href={KTUSPOT_LINKS.about}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     Notes (Coming Soon)
                   </a>
@@ -75,13 +75,13 @@ export function Footer() {
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#2a5e8c]">
                 KTUSPOT
               </p>
-              <ul className="space-y-1.5 text-xs">
+              <ul className="space-y-1 text-xs">
                 <li>
                   <a
                     href={KTUSPOT_LINKS.about}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     About Us
                   </a>
@@ -91,7 +91,7 @@ export function Footer() {
                     href={KTUSPOT_LINKS.contact}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     Contact
                   </a>
@@ -101,7 +101,7 @@ export function Footer() {
                     href={KTUSPOT_LINKS.privacyPolicy}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     Privacy Policy
                   </a>
@@ -111,7 +111,7 @@ export function Footer() {
                     href={KTUSPOT_LINKS.terms}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     Terms &amp; Conditions
                   </a>
@@ -123,13 +123,13 @@ export function Footer() {
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#2a5e8c]">
                 Connect
               </p>
-              <ul className="space-y-1.5 text-xs">
+              <ul className="space-y-1 text-xs">
                 <li>
                   <a
                     href={KTUSPOT_LINKS.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     Instagram
                   </a>
@@ -139,7 +139,7 @@ export function Footer() {
                     href={KTUSPOT_LINKS.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     WhatsApp
                   </a>
@@ -149,7 +149,7 @@ export function Footer() {
                     href={KTUSPOT_LINKS.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#09172e]"
+                    className="inline-block py-1 hover:text-[#09172e]"
                   >
                     LinkedIn
                   </a>
@@ -167,7 +167,7 @@ export function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#09172e]/12 bg-white px-3 py-1 text-xs font-medium text-[#09172e] hover:bg-[#eef5fc] cursor-pointer"
+            className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-full border border-[#09172e]/12 bg-white px-4 py-1.5 text-xs font-medium text-[#09172e] hover:bg-[#eef5fc] cursor-pointer sm:min-h-0 sm:px-3 sm:py-1"
           >
             <ArrowUp className="h-3 w-3" />
             <span>Top</span>

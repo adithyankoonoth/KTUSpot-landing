@@ -32,17 +32,17 @@ export function PartnersSection() {
   return (
     <section
       id="partners"
-      className="bg-[#fbfdff] py-16 sm:py-24"
+      className="bg-[#fbfdff] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
         <Reveal>
-          <div className="rounded-[28px] bg-[#eef5fc] p-6 sm:p-10">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="rounded-3xl sm:rounded-[28px] bg-[#eef5fc] p-5 sm:p-10">
+            <div className="flex flex-col gap-5 sm:gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
                   For colleges, companies and partners
                 </span>
-                <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1]">
+                <h2 className="mt-2 sm:mt-2.5 text-[1.85rem] font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.12] sm:leading-[1.1]">
                   Why work with{" "}
                   <span className="font-serif italic font-normal text-[#2a5e8c]">
                     KTUSPOT
@@ -54,14 +54,14 @@ export function PartnersSection() {
                 href={KTUSPOT_LINKS.contact}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-[#09172e] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2a5e8c]"
+                className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#09172e] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2a5e8c] sm:w-fit"
               >
                 <span>Partner with us</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 sm:mt-8 grid gap-3 sm:gap-4 sm:grid-cols-2">
               {PARTNER_POINTS.map((item) => {
                 const Icon = item.icon;
                 return (

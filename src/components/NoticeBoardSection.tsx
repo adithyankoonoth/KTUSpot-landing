@@ -25,17 +25,17 @@ export function NoticeBoardSection() {
   return (
     <section
       id="notices"
-      className="bg-gradient-to-b from-[#eef5fc] via-[#f6f9fe] to-[#fbfdff] py-20 sm:py-28"
+      className="bg-gradient-to-b from-[#eef5fc] via-[#f6f9fe] to-[#fbfdff] py-16 sm:py-28"
     >
       <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
         <Reveal>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-5 sm:gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <span className="inline-flex items-center gap-2 font-mono text-xs text-[#2a5e8c]">
                 <Bell className="h-3.5 w-3.5" />
                 Notice Board
               </span>
-              <h2 className="mt-2.5 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1]">
+              <h2 className="mt-2 sm:mt-2.5 text-[1.85rem] font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.12] sm:leading-[1.1]">
                 Latest KTU{" "}
                 <span className="font-serif italic font-normal text-[#2a5e8c]">
                   updates &amp; circulars.
@@ -43,13 +43,13 @@ export function NoticeBoardSection() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className={`min-h-8 rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:min-h-8 sm:py-1 ${
                     filter === cat
                       ? "bg-[#09172e] text-white"
                       : "bg-[#eef5fc] text-[#475b78] hover:text-[#09172e]"
@@ -63,7 +63,7 @@ export function NoticeBoardSection() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-8 overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
+          <div className="mt-6 sm:mt-8 overflow-hidden rounded-3xl sm:rounded-[28px] bg-white shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
             <div className="divide-y divide-[#09172e]/8">
               {visibleNotices.map((notice) => (
                 <a
@@ -71,9 +71,9 @@ export function NoticeBoardSection() {
                   href={notice.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6 transition-colors hover:bg-[#f6faff]"
+                  className="group flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6 transition-colors hover:bg-[#f6faff]"
                 >
-                  <div className="max-w-2xl">
+                  <div className="min-w-0 max-w-2xl">
                     <div className="flex flex-wrap items-center gap-2">
                       {notice.pinned && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#dff0ff] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#1b4f9c]">
