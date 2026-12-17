@@ -133,7 +133,7 @@ export function StorySection() {
           {/* 01 TECHNOLOGY */}
           <Reveal>
             <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-              <div>
+              <div className="min-w-0">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
                   <Cpu className="h-3.5 w-3.5" />
                   01 · Technology
@@ -160,7 +160,7 @@ export function StorySection() {
                 </a>
               </div>
 
-              <div className="rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
+              <div className="min-w-0 overflow-hidden rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#09172e]/8 pb-3.5">
                   <div className="flex items-center gap-1.5">
                     <Search className="h-3.5 w-3.5 text-[#2a5e8c]" />
@@ -224,7 +224,7 @@ export function StorySection() {
                             onClick={() => togglePaper(paper.id)}
                             className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#f7faff] px-3 py-2 text-left transition-colors hover:bg-[#eef5fc] cursor-pointer"
                           >
-                            <span className="flex items-center gap-2.5 min-w-0">
+                            <span className="flex flex-1 items-center gap-2.5 min-w-0">
                               {checked ? (
                                 <CheckSquare className="h-4 w-4 shrink-0 text-[#2a5e8c]" />
                               ) : (
@@ -262,7 +262,7 @@ export function StorySection() {
           {/* 02 INFORMATION */}
           <Reveal>
             <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
-              <div className="order-2 lg:order-1 space-y-3 rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
+              <div className="order-2 lg:order-1 min-w-0 space-y-3 rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
                 <a
                   href={KTUSPOT_LINKS.activityPoints2024}
                   target="_blank"
@@ -322,7 +322,7 @@ export function StorySection() {
                 </div>
               </div>
 
-              <div className="order-1 lg:order-2">
+              <div className="order-1 lg:order-2 min-w-0">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
                   <Info className="h-3.5 w-3.5" />
                   02 · Information
@@ -345,7 +345,7 @@ export function StorySection() {
           {/* 03 COMMUNITY (Concise brief linking to /community/) */}
           <Reveal>
             <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-              <div>
+              <div className="min-w-0">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
                   <Users className="h-3.5 w-3.5" />
                   03 · Community
@@ -437,7 +437,7 @@ export function StorySection() {
                 </a>
               </div>
 
-              <div className="order-1 lg:order-2">
+              <div className="order-1 lg:order-2 min-w-0">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
                   <Handshake className="h-3.5 w-3.5" />
                   04 · Collaboration
@@ -460,7 +460,7 @@ export function StorySection() {
           {/* 05 OPPORTUNITIES AND GROWTH */}
           <Reveal>
             <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-              <div>
+              <div className="min-w-0">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2a5e8c]">
                   <Rocket className="h-3.5 w-3.5" />
                   05 · Opportunities and growth
@@ -478,7 +478,7 @@ export function StorySection() {
                 </p>
               </div>
 
-              <div className="rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
+              <div className="min-w-0 overflow-hidden rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {[
                     { label: "Mini & final-year projects", icon: Compass },

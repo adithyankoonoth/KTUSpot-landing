@@ -41,7 +41,7 @@ export function WhyWeExistSection() {
       <div className="relative mx-auto max-w-[1040px] px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Narrative */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <Reveal>
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#77d4ff]">
                 Why KTUSPOT exists
@@ -69,7 +69,7 @@ export function WhyWeExistSection() {
           </div>
 
           {/* Right Interactive Fragmentation -> Catalyst Card */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <Reveal delay={0.1}>
               <div className="rounded-[28px] border border-white/12 bg-[#0c1d39]/90 p-6 sm:p-7 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.55)] backdrop-blur-md">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
