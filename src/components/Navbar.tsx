@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { KtuspotLogo } from "@/components/KtuspotLogo";
@@ -9,7 +8,7 @@ import { KTUSPOT_LINKS, TOOLS_NAV_ITEMS } from "@/data/ktuspot";
 
 const NAV_LINKS = [
   { label: "Why we exist", href: "#story" },
-  { label: "Community", href: "/community", isRoute: true },
+  { label: "Community", href: "/community/", isRoute: true },
   { label: "Notice Board", href: "#notices" },
   { label: "Partners", href: "#partners" },
 ];
@@ -72,25 +71,17 @@ export function Navbar() {
 
         {/* Clean Center Navigation */}
         <div className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((item) =>
-            item.isRoute ? (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-[#2a5e8c] transition-colors hover:text-[#09172e]"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-[#475b78] transition-colors hover:text-[#09172e]"
-              >
-                {item.label}
-              </a>
-            )
-          )}
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`text-sm font-medium transition-colors hover:text-[#09172e] ${
+                item.isRoute ? "text-[#2a5e8c]" : "text-[#475b78]"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
 
           <div ref={dropdownRef} className="relative">
             <button
@@ -194,27 +185,18 @@ export function Navbar() {
           >
             <div className="space-y-4 px-5 py-5">
               <div className="flex flex-col gap-2">
-                {NAV_LINKS.map((item) =>
-                  item.isRoute ? (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="py-1.5 text-base font-medium text-[#2a5e8c]"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="py-1.5 text-base font-medium text-[#09172e]"
-                    >
-                      {item.label}
-                    </a>
-                  )
-                )}
+                {NAV_LINKS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`py-1.5 text-base font-medium ${
+                      item.isRoute ? "text-[#2a5e8c]" : "text-[#09172e]"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
               </div>
               <div className="border-t border-[#09172e]/10 pt-3 space-y-2">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[#5b708e]">

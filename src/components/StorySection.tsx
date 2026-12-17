@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -336,13 +335,13 @@ export function StorySection() {
                   audience.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-5">
-                  <Link
-                    href="/community"
+                  <a
+                    href="/community/"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09172e] hover:text-[#2a5e8c]"
                   >
                     <span>Explore Community by KTUSpot</span>
                     <ArrowRight className="h-4 w-4 text-[#2a5e8c]" />
-                  </Link>
+                  </a>
                   <a
                     href={KTUSPOT_LINKS.whatsapp}
                     target="_blank"
