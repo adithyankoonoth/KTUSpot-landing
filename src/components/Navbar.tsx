@@ -7,7 +7,8 @@ import { KtuspotLogo } from "@/components/KtuspotLogo";
 import { KTUSPOT_LINKS, TOOLS_NAV_ITEMS } from "@/data/ktuspot";
 
 const NAV_LINKS = [
-  { label: "Why we exist", href: "#story" },
+  { label: "Why we exist", href: "#why-we-exist" },
+  { label: "Pillars", href: "#story" },
   { label: "Community", href: "/community/", isRoute: true },
   { label: "Notice Board", href: "#notices" },
   { label: "Partners", href: "#partners" },
