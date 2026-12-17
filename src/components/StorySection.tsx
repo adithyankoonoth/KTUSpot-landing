@@ -31,7 +31,7 @@ const PHASES = [
   {
     phase: "Sem 3–4",
     title: "Explore and build",
-    description: "Projects, events, clubs and skills.",
+    description: "Projects, labs, events, and practical skills.",
   },
   {
     phase: "Sem 5–8",
@@ -44,6 +44,45 @@ const PHASES = [
     title: "Grow",
     description:
       "Jobs, higher studies and growing at work, with seniors who've walked the same path.",
+  },
+];
+
+const PRINCIPLES = [
+  {
+    title: "Students first",
+    desc: "Decisions begin with a real student need.",
+  },
+  {
+    title: "Core resources stay free",
+    desc: "Essential academic support remains accessible without a subscription.",
+  },
+  {
+    title: "Never sell student data",
+    desc: "Student information is not a commodity.",
+  },
+  {
+    title: "Trust before growth",
+    desc: "Accuracy, transparency, and student welfare come before reach.",
+  },
+  {
+    title: "Choice, not pressure",
+    desc: "No spam, manipulative notifications, or forced participation.",
+  },
+  {
+    title: "Build with students",
+    desc: "Listen to students and enable them to shape the ecosystem.",
+  },
+  {
+    title: "Evidence over assumptions",
+    desc: "Validate needs and measure whether a solution actually helps.",
+  },
+  {
+    title: "Focus before expansion",
+    desc: "Build a dependable foundation before opening too many workstreams.",
+  },
+  {
+    title: "Sustainable by design",
+    desc: "Grow at a pace the team can responsibly maintain.",
   },
 ];
 
@@ -72,49 +111,22 @@ export function StorySection() {
   return (
     <section
       id="story"
-      className="relative bg-gradient-to-b from-[#fbfdff] via-[#f5f9ff] to-[#eef5fc] py-16 sm:py-28"
+      className="relative bg-gradient-to-b from-[#f6faff] via-[#f2f7fe] to-[#eef5fc] py-20 sm:py-32"
     >
-      <div className="mx-auto max-w-[1000px] space-y-24 px-5 sm:space-y-36 sm:px-8">
-        {/* 3. WHY WE EXIST */}
-        <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2a5e8c]">
-              Why we exist
-            </span>
-            <h2 className="mt-3 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-5xl leading-[1.1] text-balance">
-              For the students{" "}
-              <span className="font-serif italic font-normal text-[#2a5e8c]">
-                we may never meet.
-              </span>
-            </h2>
-            <div className="mx-auto mt-6 max-w-xl space-y-4 text-base leading-relaxed text-[#4f6482] sm:text-lg">
-              <p>
-                KTUSPOT started with one problem: as a KTU student, finding a
-                question paper was harder than it should be. Papers, syllabus,
-                notes, guidance and opportunities are scattered across WhatsApp
-                forwards, broken Drive links, groups and people.
-              </p>
-              <p>
-                That is only the first phase. A student goes through many: the
-                first semester, exams, labs, projects, internships, placements
-                and life after graduating. Each phase has its own questions, and
-                each one deserves help.
-              </p>
-              <p className="font-medium text-[#09172e]">
-                KTUSPOT is one of the ways we give that help, built with the
-                students who are here today, for the ones who come next.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* 4. HOW WE HELP: THE PILLARS */}
-        <div className="space-y-24 sm:space-y-32">
+      <div className="mx-auto max-w-[1040px] space-y-24 px-5 sm:space-y-32 sm:px-8">
+        {/* 4. HOW WE SOLVE IT: THE 5 PILLARS */}
+        <div className="space-y-24 sm:space-y-28">
           <Reveal>
-            <div className="text-center">
+            <div className="mx-auto max-w-2xl text-center">
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2a5e8c]">
                 How we help: the pillars
               </span>
+              <h2 className="mt-3 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-5xl leading-[1.08] text-balance">
+                Five ways we support{" "}
+                <span className="font-serif italic font-normal text-[#2a5e8c]">
+                  every stage.
+                </span>
+              </h2>
             </div>
           </Reveal>
 
@@ -133,9 +145,9 @@ export function StorySection() {
                   </span>
                 </h3>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                  Fast, reliable tools built around how KTU students actually
-                  search: by scheme, branch, semester and course code. Less time
-                  hunting through forwards, more time preparing.
+                  Technology should serve the student experience—prioritizing
+                  discoverability, speed, reliability, and privacy so less time
+                  goes into hunting through forwards.
                 </p>
                 <a
                   href={KTUSPOT_LINKS.home}
@@ -148,7 +160,7 @@ export function StorySection() {
                 </a>
               </div>
 
-              <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
+              <div className="rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#09172e]/8 pb-3.5">
                   <div className="flex items-center gap-1.5">
                     <Search className="h-3.5 w-3.5 text-[#2a5e8c]" />
@@ -250,7 +262,7 @@ export function StorySection() {
           {/* 02 INFORMATION */}
           <Reveal>
             <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
-              <div className="order-2 lg:order-1 space-y-3 rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
+              <div className="order-2 lg:order-1 space-y-3 rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
                 <a
                   href={KTUSPOT_LINKS.activityPoints2024}
                   target="_blank"
@@ -286,12 +298,28 @@ export function StorySection() {
                         Verified University Updates
                       </p>
                       <p className="text-xs text-[#5b708e]">
-                        Circulars and scheme rules organised in one place
+                        Exam guidance and circulars organised in one place
                       </p>
                     </div>
                   </div>
                   <ArrowRight className="h-4 w-4 text-[#5b708e]" />
                 </a>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {[
+                    "By scheme & branch",
+                    "Course syllabus",
+                    "Lab references",
+                    "Accuracy over raw count",
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-[#eef5fc] px-2.5 py-1 font-mono text-[10px] text-[#2a5e8c]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div className="order-1 lg:order-2">
@@ -306,15 +334,15 @@ export function StorySection() {
                   </span>
                 </h3>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                  Syllabus, scheme rules, activity points and verified
-                  university updates, organised so no student misses a deadline
-                  or a graduation rule.
+                  Question papers, syllabus, scheme rules, activity points, and
+                  verified academic updates—accuracy and clarity matter more
+                  than simply piling up files.
                 </p>
               </div>
             </div>
           </Reveal>
 
-          {/* 03 COMMUNITY */}
+          {/* 03 COMMUNITY (Concise brief linking to /community/) */}
           <Reveal>
             <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
               <div>
@@ -329,10 +357,9 @@ export function StorySection() {
                   </span>
                 </h3>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                  Not another forward-only group. A welcoming space across
-                  colleges where students meet, ask, share and help the next
-                  batch. Students are participants and co-creators, not an
-                  audience.
+                  Not another link-forwarding group. An open space across
+                  colleges where students meet, ask, share, and co-create what
+                  comes next.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-5">
                   <a
@@ -354,50 +381,40 @@ export function StorySection() {
                 </div>
               </div>
 
-              <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)] space-y-3">
-                {[
-                  {
-                    tag: "ASK",
-                    title: "Questions answered by peers who've been there",
-                  },
-                  {
-                    tag: "SHARE",
-                    title: "Flag missing papers, clarify rules, pass it forward",
-                  },
-                  {
-                    tag: "BELONG",
-                    title: "Students across Kerala colleges, not just one group",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.tag}
-                    className="flex items-center gap-3 rounded-xl bg-[#f7faff] px-4 py-3"
-                  >
-                    <span className="shrink-0 rounded-full bg-[#dff0ff] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1b4f9c]">
-                      {item.tag}
-                    </span>
-                    <p className="text-xs sm:text-sm font-medium text-[#09172e]">
-                      {item.title}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <a
+                href="/community/"
+                className="group block rounded-[28px] bg-[#071326] p-6 sm:p-8 text-white shadow-[0_24px_60px_-20px_rgba(9,23,46,0.35)] transition-transform hover:-translate-y-1"
+              >
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#77d4ff]">
+                    Community by KTUSpot
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-[#77d4ff] transition-transform group-hover:translate-x-1" />
+                </div>
+                <p className="mt-5 text-xl font-medium tracking-tight sm:text-2xl">
+                  &ldquo;Should we need a name for the community?&rdquo;
+                </p>
+                <p className="mt-2 text-xs sm:text-sm text-[#a6c2e2]">
+                  Step inside the interactive community story—built around
+                  belonging, building together, and early exposure.
+                </p>
+              </a>
             </div>
           </Reveal>
 
           {/* 04 COLLABORATION */}
           <Reveal>
             <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
-              <div className="order-2 lg:order-1 rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)] space-y-3">
+              <div className="order-2 lg:order-1 rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)] space-y-3">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[#2a5e8c]">
-                  How We Collaborate
+                  Build &amp; Contribute Together
                 </p>
                 <div className="grid grid-cols-2 gap-2.5">
                   {[
-                    "Spot real bottlenecks",
-                    "Form student teams",
-                    "Build practical fixes",
-                    "Share across colleges",
+                    "Spot a recurring problem",
+                    "Form a student team",
+                    "Build a small fix with support",
+                    "Contribute corrections & links",
                   ].map((step) => (
                     <div
                       key={step}
@@ -414,7 +431,7 @@ export function StorySection() {
                   className="flex items-center justify-between rounded-2xl bg-[#09172e] px-4 py-3 text-white transition-colors hover:bg-[#2a5e8c]"
                 >
                   <span className="text-xs font-medium">
-                    Build or collaborate with us
+                    Propose a tool or contribute resources
                   </span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
@@ -432,10 +449,9 @@ export function StorySection() {
                   </span>
                 </h3>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                  Students spot a problem, form a team and build the fix, with
-                  our support. Anyone who wants to help students can step in and
-                  build together—we don&apos;t need to lead everything, we make
-                  it possible.
+                  Students can identify a recurring bottleneck, form a team, and
+                  build a fix with our support—or contribute resources,
+                  explanations, and corrections that help every batch after them.
                 </p>
               </div>
             </div>
@@ -456,19 +472,19 @@ export function StorySection() {
                   </span>
                 </h3>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-[#4f6482]">
-                  What to learn next, which project to build, where to apply. We
-                  connect students with project ideas, hackathons, workshops,
-                  internships, placements and the people who&apos;ve been there.
+                  As the foundation matures, we aim to connect students with
+                  project ideas, workshops, learning paths, and work-readiness
+                  guidance that fit where they are right now.
                 </p>
               </div>
 
-              <div className="rounded-[28px] bg-white/90 p-5 sm:p-7 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
+              <div className="rounded-[28px] border border-[#09172e]/8 bg-white/95 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(9,23,46,0.12)]">
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {[
-                    { label: "Project ideas", icon: Compass },
-                    { label: "Hackathons & workshops", icon: Rocket },
+                    { label: "Mini & final-year projects", icon: Compass },
+                    { label: "Buildathons & workshops", icon: Rocket },
                     { label: "Internships & placements", icon: Briefcase },
-                    { label: "People who've been there", icon: Users },
+                    { label: "Peers & mentors", icon: Users },
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
@@ -510,7 +526,7 @@ export function StorySection() {
               {PHASES.map((item) => (
                 <div
                   key={item.phase}
-                  className="rounded-3xl bg-white/90 p-6 shadow-[0_16px_40px_-22px_rgba(9,23,46,0.1)]"
+                  className="rounded-3xl border border-[#09172e]/8 bg-white/95 p-6 shadow-[0_16px_40px_-22px_rgba(9,23,46,0.1)]"
                 >
                   <span className="inline-block rounded-full bg-[#dff0ff] px-3 py-0.5 font-mono text-[11px] font-semibold text-[#1b4f9c]">
                     {item.phase}
@@ -532,17 +548,56 @@ export function StorySection() {
           </div>
         </Reveal>
 
+        {/* PRINCIPLES — Clean Hairline Editorial Index (no noisy boxes) */}
+        <Reveal>
+          <div className="pt-4">
+            <div className="max-w-2xl">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2a5e8c]">
+                Guiding Principles
+              </span>
+              <h2 className="mt-3 text-3xl font-medium tracking-[-0.035em] text-[#09172e] sm:text-4xl leading-[1.1]">
+                Built responsibly,{" "}
+                <span className="font-serif italic font-normal text-[#2a5e8c]">
+                  students first.
+                </span>
+              </h2>
+            </div>
+
+            <div className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+              {PRINCIPLES.map((p, idx) => (
+                <div
+                  key={p.title}
+                  className="border-t border-[#09172e]/14 pt-4"
+                >
+                  <span className="font-mono text-[10px] text-[#2a5e8c]">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-1 text-base font-semibold text-[#09172e]">
+                    {p.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5b708e]">
+                    {p.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
         {/* 6. WHAT'S NEXT */}
         <Reveal>
-          <div className="rounded-[28px] bg-white/85 p-6 sm:p-9 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
+          <div className="rounded-[28px] border border-[#09172e]/8 bg-white/90 p-6 sm:p-9 shadow-[0_20px_50px_-24px_rgba(9,23,46,0.1)]">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
               <div className="max-w-xs">
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2a5e8c]">
                   What&apos;s next
                 </span>
                 <h2 className="mt-2 text-2xl font-medium tracking-[-0.03em] text-[#09172e] sm:text-3xl leading-[1.15]">
-                  Building the next steps together.
+                  Focus before expansion.
                 </h2>
+                <p className="mt-2 text-xs leading-relaxed text-[#5b708e]">
+                  We grow step by step—only adding what we can maintain well.
+                </p>
               </div>
 
               <ul className="flex-1 space-y-2.5">
