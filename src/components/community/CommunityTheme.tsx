@@ -42,13 +42,13 @@ html[data-community-fade]{transition:--night .4s ease-in-out;animation:community
 /* While the theme fades, every colour already changes each frame; suppress per-element colour transitions to avoid flicker. */
 html[data-community-fade] .community-reader *,html[data-community-fade] .community-reader *::before,html[data-community-fade] .community-reader *::after{transition:none!important}
 @media (prefers-reduced-motion:reduce){html[data-community-fade]{transition:none;animation:none}}
-.community-reader{--background:var(--paper);--foreground:var(--ink);--muted:var(--ink-2);--pullcord-ink:var(--ink-soft);background:var(--paper);color:var(--ink)}
+.community-reader{--background:var(--paper);--foreground:var(--ink);--muted:var(--ink-2);--pullcord-ink:var(--ink-2);background:var(--paper);color:var(--ink)}
 .community-reader ::selection{background:#f5c85d;color:#22251e}
-.community-reader .pullcord,.community-reader .cord-hint{--pullcord-right:.25rem;--pullcord-top:-2.25rem}
-.community-reader .pullcord{position:absolute!important;--pullcord-z:45}
-@media (min-width:768px){.community-reader .pullcord,.community-reader .cord-hint{--pullcord-right:1.5rem;--pullcord-top:0px}}
+.community-reader .pullcord,.community-reader .cord-hint{--pullcord-right:.5rem;--pullcord-top:-2.25rem}
+.community-reader .pullcord{position:fixed!important;--pullcord-z:45}
+@media (min-width:640px){.community-reader .pullcord,.community-reader .cord-hint{--pullcord-right:1.5rem;--pullcord-top:0px}}
 .cord-hint{display:none}
-@media (min-width:1280px){.community-reader .cord-hint{display:flex;position:absolute;top:calc(var(--pullcord-top) + 172px);right:calc(var(--pullcord-right) + 52px);align-items:flex-end;gap:10px;pointer-events:none;white-space:nowrap;z-index:45;color:var(--ink-3);animation:cord-hint-in .5s ease 1.8s both}}
+@media (min-width:640px){.community-reader .cord-hint{display:flex;position:fixed;top:calc(var(--pullcord-top) + 172px);right:calc(var(--pullcord-right) + 52px);align-items:flex-end;gap:10px;pointer-events:none;white-space:nowrap;z-index:45;color:var(--ink-2);animation:cord-hint-in .45s ease .5s both}}
 .cord-hint-text{font-family:${caveat.style.fontFamily},"Segoe Script",cursive;font-weight:600;font-size:21px;line-height:.95;text-align:right}
 .cord-hint-arrow{flex:none;transform:rotate(16deg);transform-origin:center}
 @keyframes cord-hint-in{from{opacity:0}}
