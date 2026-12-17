@@ -17,6 +17,9 @@ const THOUGHT_LINES = [
 ];
 
 const TOTAL_CHARS = THOUGHT_LINES.reduce((acc, line) => acc + line.length, 0);
+const LINE_STARTS = THOUGHT_LINES.map((_, idx) =>
+  THOUGHT_LINES.slice(0, idx).reduce((acc, l) => acc + l.length, 0)
+);
 
 export function CommunityManifesto() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -59,18 +62,15 @@ export function CommunityManifesto() {
   const effectiveResolution = prefersReduced ? true : resolutionVisible;
   const effectiveClimax = prefersReduced ? 100 : climaxPercent;
 
-  // Compute rendered characters per line and active cursor position
-  let remaining = effectiveChars;
+  // Compute rendered characters per line purely from character offsets
   const renderedLines = THOUGHT_LINES.map((line, index) => {
-    const take = Math.min(line.length, Math.max(0, remaining));
-    remaining -= take;
+    const startOffset = LINE_STARTS[index];
+    const take = Math.min(line.length, Math.max(0, effectiveChars - startOffset));
     const isTypingThisLine =
       effectiveChars > 0 &&
       effectiveChars < TOTAL_CHARS &&
       take < line.length &&
-      (index === 0 ||
-        effectiveChars >=
-          THOUGHT_LINES.slice(0, index).reduce((a, l) => a + l.length, 0));
+      effectiveChars >= startOffset;
 
     return {
       text: line.slice(0, take),
