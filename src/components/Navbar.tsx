@@ -50,11 +50,20 @@ export function Navbar() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/85 backdrop-blur-xl border-b border-[#09172e]/8 shadow-[0_4px_24px_rgba(9,23,46,0.04)]"
+        scrolled || mobileOpen
+          ? "bg-white/92 backdrop-blur-xl border-b border-[#09172e]/8 shadow-[0_4px_24px_rgba(9,23,46,0.04)]"
           : "bg-transparent"
       }`}
     >
@@ -164,7 +173,7 @@ export function Navbar() {
               mobileOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#09172e]/12 bg-white text-[#09172e] md:hidden cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#09172e]/12 bg-white text-[#09172e] md:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
@@ -182,16 +191,16 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="overflow-hidden border-t border-[#09172e]/8 bg-white/95 backdrop-blur-xl md:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[#09172e]/8 bg-white/95 backdrop-blur-xl md:hidden"
           >
-            <div className="space-y-4 px-5 py-5">
-              <div className="flex flex-col gap-2">
+            <div className="space-y-4 px-5 py-5 pb-7">
+              <div className="flex flex-col gap-0.5">
                 {NAV_LINKS.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`py-1.5 text-base font-medium ${
+                    className={`flex min-h-11 items-center rounded-xl px-2 text-base font-medium active:bg-[#eef5fc] ${
                       item.isRoute ? "text-[#2a5e8c]" : "text-[#09172e]"
                     }`}
                   >
@@ -199,8 +208,8 @@ export function Navbar() {
                   </a>
                 ))}
               </div>
-              <div className="border-t border-[#09172e]/10 pt-3 space-y-2">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#5b708e]">
+              <div className="border-t border-[#09172e]/10 pt-3 space-y-1">
+                <p className="px-2 pb-1 font-mono text-[11px] uppercase tracking-wider text-[#5b708e]">
                   Tools
                 </p>
                 {TOOLS_NAV_ITEMS.map((tool) => (
@@ -210,7 +219,7 @@ export function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between py-1 text-sm text-[#3b4f6b]"
+                    className="flex min-h-11 items-center justify-between rounded-xl px-2 text-sm text-[#3b4f6b] active:bg-[#eef5fc]"
                   >
                     <span>{tool.label}</span>
                     <span className="font-mono text-[11px] text-[#5b708e]">

@@ -26,7 +26,7 @@ export function WhyWeExistSection() {
   return (
     <section
       id="why-we-exist"
-      className="relative overflow-hidden bg-[#071326] py-24 sm:py-32 text-white"
+      className="relative overflow-hidden bg-[#071326] py-16 sm:py-32 text-white"
     >
       {/* Subtle Blueprint Grid + Atmospheric Glow */}
       <div
@@ -35,24 +35,24 @@ export function WhyWeExistSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,163,245,0.22)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[min(780px,100vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,163,245,0.22)_0%,transparent_72%)] blur-3xl"
       />
 
       <div className="relative mx-auto max-w-[1040px] px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Narrative */}
           <div className="min-w-0 lg:col-span-6">
             <Reveal>
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#77d4ff]">
                 Why KTUSPOT exists
               </span>
-              <h2 className="mt-3 text-4xl font-medium tracking-[-0.035em] text-white sm:text-5xl leading-[1.06] text-balance">
+              <h2 className="mt-2.5 sm:mt-3 text-[2rem] font-medium tracking-[-0.035em] text-white sm:text-5xl leading-[1.08] sm:leading-[1.06] text-balance">
                 For the students{" "}
                 <span className="font-serif italic font-normal text-[#9ad3ff]">
                   we may never meet.
                 </span>
               </h2>
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#bed2ea]">
+              <div className="mt-4 sm:mt-6 space-y-3.5 sm:space-y-4 text-[15px] sm:text-base leading-relaxed text-[#bed2ea]">
                 <p>
                   KTUSPOT began with a simple problem experienced as a KTU
                   student: finding question papers was unnecessarily difficult.
@@ -71,16 +71,16 @@ export function WhyWeExistSection() {
           {/* Right Interactive Fragmentation -> Catalyst Card */}
           <div className="min-w-0 lg:col-span-6">
             <Reveal delay={0.1}>
-              <div className="rounded-[28px] border border-white/12 bg-[#0c1d39]/90 p-6 sm:p-7 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.55)] backdrop-blur-md">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="rounded-3xl sm:rounded-[28px] border border-white/12 bg-[#0c1d39]/90 p-5 sm:p-7 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.55)] backdrop-blur-md">
+                <div className="flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[#77d4ff]">
                     {mode === "problem" ? "The Problem" : "What KTUSPOT Is"}
                   </span>
-                  <div className="inline-flex rounded-full border border-white/15 bg-black/30 p-0.5">
+                  <div className="grid w-full grid-cols-2 rounded-full border border-white/15 bg-black/30 p-1 sm:inline-flex sm:w-auto sm:p-0.5">
                     <button
                       type="button"
                       onClick={() => setMode("problem")}
-                      className={`rounded-full px-3.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                      className={`min-h-9 rounded-full px-3.5 py-1.5 font-mono text-xs sm:min-h-0 sm:py-1 sm:text-[11px] transition-colors cursor-pointer ${
                         mode === "problem"
                           ? "bg-white text-[#071326] font-semibold"
                           : "text-white/70 hover:text-white"
@@ -91,7 +91,7 @@ export function WhyWeExistSection() {
                     <button
                       type="button"
                       onClick={() => setMode("ecosystem")}
-                      className={`rounded-full px-3.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                      className={`min-h-9 rounded-full px-3.5 py-1.5 font-mono text-xs sm:min-h-0 sm:py-1 sm:text-[11px] transition-colors cursor-pointer ${
                         mode === "ecosystem"
                           ? "bg-[#5da3f5] text-[#071326] font-semibold"
                           : "text-white/70 hover:text-white"
@@ -148,13 +148,13 @@ export function WhyWeExistSection() {
 
         {/* Bottom Catalyst Manifesto Strip */}
         <Reveal delay={0.14}>
-          <div className="mt-16 border-t border-white/12 pt-10 grid gap-6 sm:grid-cols-12 sm:items-center">
+          <div className="mt-12 sm:mt-16 border-t border-white/12 pt-8 sm:pt-10 grid gap-4 sm:gap-6 sm:grid-cols-12 sm:items-center">
             <div className="sm:col-span-5">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#77d4ff]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Our Role
               </span>
-              <p className="mt-2 font-serif italic text-3xl sm:text-4xl text-white">
+              <p className="mt-2 font-serif italic text-[1.75rem] sm:text-4xl text-white">
                 A catalyst, not the hero.
               </p>
             </div>
